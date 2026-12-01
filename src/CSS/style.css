@@ -647,11 +647,84 @@ label:has(+ #DA) {
 }
 
 
+/* Textos sobre FONDO OSCURO -> blanco */
+.columna-ingresos th,
+.columna-gastos th,
+table#TO th,
+#TI tr:first-child td,
+#TG tr:first-child td,
+#TO tr:first-child td,
+#TI td:last-child,
+#TG td:last-child,
+#TO td:last-child,
+#FIB td,
+#FGB td,
+#JE td,
+#TI button,
+#TG button,
+#TO button,
+#BTAI,
+#BTAG,
+#BTAO {
+    color: #ffffff !important;
+}
+
+/* Textos sobre FONDO CLARO -> verde */
+.columna-ingresos td:not(:last-child),
+.columna-gastos td:not(:last-child),
+table#TO td:not(:last-child),
+table:has(#TGI) td {
+    color: #000000 !important;
+}
+
+/* Evita que la primera fila y la fila "+" queden con color verde */
+#TI tr:first-child td:not(:last-child),
+#TG tr:first-child td:not(:last-child),
+#TO tr:first-child td:not(:last-child),
+#FIB td,
+#FGB td,
+#JE td {
+    color: #ffffff !important;
+}
 
 
+#TO {
+    float: left;
+    margin-left: 40px !important;
+    margin-right: 32px !important;
+    margin-bottom: 48px !important;
+}
+
+#resultado {
+    margin-top: 8px !important;
+    font-size: 16px !important;
+    line-height: 1.25 !important;
+}
+
+.aviso-aproximado,
+.BarraBaj {
+    clear: both;
+    margin-top: 24px;
+}
 
 
+/* Alinea el título "Objetivos" y la tabla #TO en el mismo margen izquierdo */
+h2 + #TO,
+h2:has(+ #TO),
+#TO {
+    margin-left: 40px !important;
+}
 
+/* Si el h2 de Objetivos queda más a la izquierda o derecha que la tabla, igualá ambos */
+body > h2:last-of-type {
+    margin-left: 40px !important;
+}
+
+/* Deja el título "Objetivos" y la tabla #TO alineados en el mismo borde izquierdo */
+body > h2:last-of-type,
+table#TO {
+    margin-left: 48px !important;
+}
 
 
 
@@ -3290,9 +3363,6 @@ a.logo-izquierda img {
 
 
 
-
-
-
 /*PÁGINA INICIO SESIÓN*/
 /* Reglas exclusivas para iniciosesion.html sin tocar ingreso.html ni el HTML */
 body.ingreso:has(#emailis) {
@@ -5273,5 +5343,165 @@ body.ingreso:has(#emailis) .BarraBaj {
     .contenedor-noticias {
         padding-left: 24px;
         padding-right: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Título "¡Bienvenido a Bubo²!" */
+    .CAJA #Bien,
+    .Ingreso .CAJA h1 {
+        color: rgb(255, 255, 255) !important;
+    }
+
+    /* Párrafo debajo del título */
+    .CAJA #xd,
+    .Ingreso .CAJA p {
+        color: rgb(255, 255, 255) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .Ingreso {
+        position: relative !important;
+        min-height: 480px !important;
+        background-color: #076a6f !important;
+        background-image: url("../../assets/portadainicio.png") !important;
+        background-repeat: no-repeat !important;
+        background-size: 85% auto !important;
+        background-position: right 60% !important; /* Subí o bajá este % (ej: 80% más abajo, 60% más arriba) */
+        padding-top: 25px !important;
+        padding-bottom: 120px !important;
+    }
+}
+
+/* En celular: alinea los títulos de las tablas con el borde izquierdo de cada tabla */
+@media (max-width: 768px) {
+    .columna-ingresos h2,
+    .columna-gastos h2,
+    body > h2:has(+ #TO),
+    body > h2:last-of-type {
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+    }
+
+    .columna-ingresos #TI,
+    .columna-gastos #TG,
+    #TO {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    /* En celular, evita que #TO flote a la izquierda y desplace lo que sigue */
+    #TO {
+        float: none !important;
+        margin-bottom: 24px !important;
+    }
+
+    #resultado {
+        margin-left: 0 !important;
+    }
+}
+
+@media (max-width: 768px) {
+    body > h2:last-of-type {
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+    }
+
+    #TO {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+}
+
+@media (max-width: 768px) {
+    h2:has(+ #TO),
+    h2:has(+ * + #TO),
+    h2:has(+ * + * + #TO) {
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+        text-align: left !important;
+    }
+
+    #TO {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+}
+
+/* Empareja el título "Objetivos" con la tabla #TO en celular sin borrar nada anterior */
+@media (max-width: 768px) {
+    body > h2:has(+ #TO),
+    body > h2:has(+ * + #TO),
+    body > h2:has(+ * + * + #TO) {
+        margin-left: var(--gutter) !important;
+        padding-left: 0 !important;
+        transform: translateX(0) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .caja-explicacion-amarilla img,
+    .contenedor-notas-desplegable img {
+        display: block !important;
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        margin: 10px 0 6px 0 !important;
+        box-sizing: border-box !important;
+    }
+}
+
+
+@media (max-width: 768px) {
+    body > h2:has(+ a[href="/avanzado.html"]) {
+        text-align: center !important;
+        margin-left: var(--gutter) !important;
+        margin-right: var(--gutter) !important;
+    }
+
+    body > a[href="/avanzado.html"] {
+        display: flex !important;
+        justify-content: center !important;
+        width: auto !important;
+        margin-left: var(--gutter) !important;
+        margin-right: var(--gutter) !important;
+    }
+
+    body > a[href="/avanzado.html"] button {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+}
+
+@media (max-width: 768px) {
+    body > h2,
+    body h2 {
+        margin-left: 20px !important;
+        margin-right: 20px !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        text-align: left !important;
+        transform: translateX(0) !important;
+        position: static !important;
+    }
+}
+/* Solo el H2 de PRÓXIMAMENTE (tras hr/br) en celular, sin tocar otros títulos ni páginas */
+@media (max-width: 768px) {
+    body > hr + h2:last-of-type,
+    body > hr + br + h2:last-of-type {
+        margin-left: 0 !important;
+        padding-left: 20px !important;
+    }
+}
+
+/* Alinea "Obtener más información" con su párrafo y tarjetas en celular (reco.html) */
+@media (max-width: 768px) {
+    body > h2:has(+ p + .contenedor-recomendaciones) {
+        margin-left: var(--gutter) !important;
+        margin-right: var(--gutter) !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
     }
 }
