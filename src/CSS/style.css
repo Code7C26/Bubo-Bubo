@@ -3,7 +3,7 @@
 .overlay {
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(10, 2, 36, 0.5);
     z-index: 1000;
 }
 /*Márgenes HTML*/
@@ -27,6 +27,7 @@ html{
 .Titulo-Popup{
     margin:0px;
 }
+
 
 /*Estilo Popup's*/
 .popup {
@@ -437,6 +438,7 @@ table{
     border-radius: 0;
     background-color: #076a6f;
     padding: 8px 15px;
+    color: #eff2e5;
 }
 
 /*Borrar y editar celdas*/
@@ -445,6 +447,7 @@ table{
 #TO td:last-child {
     padding: 0;
     background-color: #076a6f;
+    color: #eff2e5;
 }
 
 /*Botón celda + */
@@ -469,11 +472,13 @@ table{
     padding: 8px 0;
 }
 
+
 /*Pintar celda extra*/
 #TI tr:first-child td,
 #TG tr:first-child td,
 #TO tr:first-child td {
     background-color: #076a6f;
+    color: #eff2e5;
 }
 
 h1,h2,h3,a,p,#texto-archivo,label,input{
@@ -1681,7 +1686,7 @@ body.ingreso .contenedor-archivo .btn-aceptar {
     border-radius: 8px;
     border: 1px solid #878787;
     background-color: #b1b2b1;
-    color: #ffffff;
+    color: #022b43;
     font-size: 0.95rem;
     box-sizing: border-box;
     margin-bottom: 15px;
@@ -2018,7 +2023,7 @@ html{
     border-radius: 8px !important;
     border: 1px solid #878787 !important;
     background-color: #b1b2b1 !important;
-    color: #ffffff !important;
+    color: #022b43 !important;
     font-size: 0.95rem !important;
     box-sizing: border-box !important;
 }
